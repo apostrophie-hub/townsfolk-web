@@ -32,7 +32,7 @@ $('#cp2').onclick=e=>copy(e.target,$('#f-out').value);
 }
 
 /* project films: each rests on the finished design and plays once when it comes into view */
-document.querySelectorAll('.film').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('button');b.hidden=false;const s=()=>b.textContent=!v.paused?'Pause':v.ended?'Play it again':'Play the film';w.classList.add('js');v.onplay=v.onpause=s;v.onplaying=()=>w.classList.add('on');v.onended=()=>{w.classList.remove('on');s()};b.onclick=()=>{if(v.paused){if(v.ended)v.currentTime=0;v.play()}else v.pause()};
+document.querySelectorAll('.film').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('button');b.hidden=false;const s=()=>b.textContent=!v.paused?'Pause':v.ended?'Play it again':'Play the film';w.classList.add('js');v.onplay=v.onpause=s;v.onplaying=()=>w.classList.add('on');v.onended=()=>{if(!v.dataset.keep)w.classList.remove('on');s()};b.onclick=()=>{if(v.paused){if(v.ended)v.currentTime=0;v.play()}else v.pause()};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const c=navigator.connection;if(!(c&&c.saveData))setTimeout(()=>v.play().catch(()=>{}),900)}},{threshold:.6}).observe(v)});
 
 /* our own companies: the picture comes alive under the mouse. With no mouse, it plays when it is in view. The button always works. */
